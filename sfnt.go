@@ -509,8 +509,7 @@ func (sfnt *SFNT) Write() []byte {
 			w.WriteBytes(table[:8])
 			w.WriteUint32(0)
 			w.WriteBytes(table[12:28])
-			w.WriteInt64(int64(time.Now().UTC().Sub(time.Date(1904, 1, 1, 0, 0, 0, 0, time.UTC)) / 1e9)) // modified
-			w.WriteBytes(table[36:])
+			w.WriteBytes(table[28:]) // modified (kept, so the same font always writes the same bytes) and the rest
 		} else {
 			w.WriteBytes(table)
 		}
